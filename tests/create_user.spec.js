@@ -22,8 +22,8 @@ test('Create User', async ({request})=>{
 
     const responseBody = await response.json();
     // console.log(responseBody);
-    // expect(responseBody.name).toBe('Paul Maxwell');
-    // expect(responseBody.job).toBe('QA Engineer');
+    expect(responseBody.name).toBe('Paul Maxwell');
+    expect(responseBody.job).toBe('QA Engineer');
 
     // const { name, job } = await response.json();
     const name = responseBody.name;
@@ -34,20 +34,19 @@ test('Create User', async ({request})=>{
     console.log(`User's Name: ${name}`);
     console.log(`User's Job: ${job}`);
 
-    const envContent = `
-    USER_NAME=${name}\nUSER_JOB=${job}
+    const dataToSave = `
+    USER_NAME = ${name}\nUSER_JOB = ${job}
     `;
 
-    fs.writeFileSync('.env', envContent.trim());
-
+    fs.writeFileSync('.env', dataToSave.trim());
     console.log('Saved to .env');
 
     // attach api response to allure reports
-//     await allure.attachment(
-//     'API Response',
-//     JSON.stringify(responseBody,null,2),
-//     'application/json'
-// );
+    await allure.attachment(
+    'API Response',
+    JSON.stringify(responseBody,null,2),
+    'application/json'
+);
 
 
 })
